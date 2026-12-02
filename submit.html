@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pretty Bun — Add a Burger</title>
+  <link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  <div class="top-strip">EST. 2026 — GOOD BURGERS, GOOD TIMES</div>
+
+  <header class="navbar">
+    <a class="logo" href="index.html">PRETTY<span>BUN.</span></a>
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="menu.html">THE MENU</a>
+      <a class="active" href="submit.html">ADD A BURGER</a>
+      <a href="favorites.html">FAVORITES</a>
+    </nav>
+    <div class="nav-stamp">ALL<br>AMERICAN<br>FLAVOR</div>
+  </header>
+
+  <main class="page-main submit-layout">
+    <section class="submit-intro">
+      <p class="eyebrow">PASS IT AROUND</p>
+      <h1>YOUR BURGER.<br><span>YOUR STORY.</span></h1>
+      <p>Found a burger worth talking about? Put it on the board. Let other burger lovers know where to find it.</p>
+      <img
+        src="assets/cuking-share.jpg"
+        alt="Burger with fries"
+      >
+      <p class="photo-note">GOOD TASTE SHOULD BE SHARED.</p>
+    </section>
+
+    <form id="burger-form" class="burger-form">
+      <h2>ADD TO THE BOARD</h2>
+
+      <label for="burger-name">BURGER NAME</label>
+      <input id="burger-name" name="name" type="text" placeholder="e.g. Double Cheese Burger" required>
+
+      <label for="restaurant-name">RESTAURANT / PLACE</label>
+      <input id="restaurant-name" name="restaurant" type="text" placeholder="Where can we find it?" required>
+
+      <label for="burger-price">PRICE</label>
+      <input id="burger-price" name="price" type="text" placeholder="e.g. Rp35.000">
+
+      <label for="burger-description">YOUR REVIEW</label>
+      <textarea id="burger-description" name="description" rows="4" placeholder="Tell us what makes this burger special..." required></textarea>
+
+      <button class="button button-red submit-button" type="submit">PUT IT ON THE BOARD →</button>
+      <p id="form-message" class="form-message"></p>
+    </form>
+  </main>
+
+  <footer>
+    <a class="logo footer-logo" href="index.html">PRETTY<span>BUN.</span></a>
+    <p>MADE FOR THE LOVE OF A GOOD BURGER.</p>
+    <small>© 2026 PRETTY BUN</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

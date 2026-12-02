@@ -1,0 +1,1208 @@
+
+/* =========================================
+   THE BURGER JOSJIS
+   CLEAN RESPONSIVE DESIGN
+========================================= */
+
+/* FONT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+
+/* =========================================
+   1. DESIGN SYSTEM
+========================================= */
+
+:root {
+  --red: #b83227;
+  --red-dark: #92251e;
+  --cream: #f5f0e6;
+  --paper: #fffaf1;
+  --sand: #e9d9b9;
+  --yellow: #e9c66a;
+  --ink: #302923;
+  --muted: #756b60;
+  --line: #e3d9c9;
+
+  --font: 'Poppins', sans-serif;
+
+  --gutter: 6%;
+  --max-width: 1360px;
+
+  --radius: 8px;
+  --shadow: 0 10px 30px rgba(48, 41, 35, .08);
+
+  --transition: .3s ease;
+}
+
+
+/* =========================================
+   2. RESET
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+
+/* =========================================
+   3. ANIMATION
+========================================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+/* =========================================
+   4. GENERAL LAYOUT
+========================================= */
+
+.home-section,
+.page-main {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 75px var(--gutter);
+}
+
+.eyebrow {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 15px;
+}
+
+.hero h1,
+.page-heading h1,
+.submit-intro h1 {
+  font-size: clamp(55px, 7vw, 95px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -3px;
+}
+
+.hero h1 span,
+.page-heading h1 span,
+.submit-intro h1 span {
+  color: var(--red);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.section-heading h2,
+.join-banner h2 {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+
+/* =========================================
+   5. TOP STRIP
+========================================= */
+
+.top-strip {
+  padding: 10px 15px;
+  background: var(--red);
+  color: var(--yellow);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+}
+
+
+/* =========================================
+   6. NAVBAR
+========================================= */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  min-height: 82px;
+  padding: 15px var(--gutter);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  background: rgba(245, 240, 230, .96);
+  backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar nav a {
+  padding-bottom: 5px;
+  border-bottom: 2px solid transparent;
+
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  transition: var(--transition);
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.nav-stamp {
+  padding: 9px 13px;
+  border: 1px solid var(--red);
+
+  color: var(--red);
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+
+  transform: rotate(3deg);
+  transition: var(--transition);
+}
+
+.nav-stamp:hover {
+  transform: rotate(0);
+}
+
+
+/* =========================================
+   7. BUTTONS
+========================================= */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 13px 22px;
+
+  border: 1px solid var(--ink);
+  border-radius: 5px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.button-yellow {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.button-red {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+
+.button-red:hover {
+  background: var(--red-dark);
+}
+
+.button-dark {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+
+/* =========================================
+   8. HERO
+========================================= */
+
+.hero {
+  min-height: 560px;
+  padding: 75px var(--gutter);
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(184, 50, 39, .08) 1px,
+      transparent 1px
+    );
+
+  background-size: 13px 13px;
+}
+
+.hero-description {
+  max-width: 440px;
+  margin: 25px 0;
+
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.hero-note {
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .5px;
+}
+
+.hero-image-wrap {
+  position: relative;
+  padding: 10px;
+  background: var(--sand);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 5px;
+  transition: .5s ease;
+}
+
+.hero-image-wrap:hover .hero-image {
+  transform: scale(1.04);
+}
+
+.hero-circle {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+
+  width: 80px;
+  height: 80px;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--red);
+  color: white;
+  border-radius: 50%;
+
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.image-caption {
+  padding: 12px 5px;
+  text-align: center;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   9. BURGER GRID
+========================================= */
+
+.burger-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.burger-card {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+
+  overflow: hidden;
+
+  animation: fadeUp .5s ease both;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.burger-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+.burger-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.burger-card:hover img {
+  transform: scale(1.04);
+}
+
+.card-content {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 20px;
+}
+
+.card-tag {
+  margin-bottom: 9px;
+
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.card-content h3 {
+  margin-bottom: 5px;
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.card-place {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.card-description {
+  flex: 1;
+  margin: 13px 0;
+
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.card-price {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.small-action {
+  padding: 8px 11px;
+
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.small-action:hover,
+.small-action.saved {
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.delete-action {
+  color: var(--red);
+}
+
+.delete-action:hover {
+  background: var(--red);
+  color: white;
+}
+
+
+/* =========================================
+   10. PAGE HEADING
+========================================= */
+
+.page-heading {
+  padding: 45px 0;
+  margin-bottom: 35px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-heading h1 {
+  font-size: clamp(60px, 8vw, 100px);
+}
+
+.page-heading > p:last-child {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* =========================================
+   11. SEARCH
+========================================= */
+
+.menu-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.menu-tools input {
+  width: 100%;
+  max-width: 420px;
+  padding: 15px 17px;
+
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+
+  outline: none;
+  font-size: 13px;
+}
+
+.menu-tools input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(184, 50, 39, .1);
+}
+
+
+/* =========================================
+   12. FORMS
+========================================= */
+
+.submit-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 60px;
+}
+
+.submit-intro > p:not(.eyebrow):not(.photo-note) {
+  max-width: 450px;
+  margin: 20px 0;
+
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.submit-intro img {
+  width: 100%;
+  max-width: 460px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.photo-note {
+  margin-top: 15px;
+  color: var(--red);
+  font-size: 11px;
+}
+
+.burger-form {
+  padding: 30px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.burger-form h2 {
+  margin-bottom: 20px;
+  font-size: 23px;
+}
+
+.burger-form label {
+  display: block;
+  margin: 17px 0 7px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.burger-form input,
+.burger-form textarea {
+  width: 100%;
+  padding: 13px 14px;
+
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+
+  outline: none;
+  font-size: 13px;
+}
+
+.burger-form input:focus,
+.burger-form textarea:focus {
+  border-color: var(--red);
+}
+
+.burger-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-hint {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.submit-button {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.form-message {
+  margin-top: 15px;
+  font-size: 12px;
+}
+
+
+/* =========================================
+   13. TICKER
+========================================= */
+
+.ticker {
+  width: 100%;
+  padding: 17px 0;
+
+  background: var(--red);
+  color: var(--yellow);
+
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+
+.ticker-track span {
+  flex-shrink: 0;
+  padding-right: 30px;
+
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+
+/* =========================================
+   14. BANNER
+========================================= */
+
+.join-banner {
+  margin: 10px var(--gutter) 75px;
+  padding: 45px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+
+  background: var(--sand);
+  border-radius: var(--radius);
+}
+
+
+/* =========================================
+   15. EMPTY STATE
+========================================= */
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 45px 20px;
+
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+
+  text-align: center;
+}
+
+.empty-state h2 {
+  margin-bottom: 8px;
+  font-size: 23px;
+}
+
+.empty-state p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* =========================================
+   16. FOOTER
+========================================= */
+
+footer {
+  padding: 35px var(--gutter);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.footer-logo span {
+  color: var(--yellow);
+}
+
+footer p,
+footer small {
+  color: #c5bcae;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   17. TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+  .navbar nav {
+    gap: 15px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .hero {
+    gap: 30px;
+  }
+
+  .burger-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .submit-layout {
+    gap: 30px;
+  }
+}
+
+
+/* =========================================
+   18. MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  :root {
+    --gutter: 18px;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* NAVBAR */
+
+  .navbar {
+    min-height: auto;
+    padding: 15px 18px 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .nav-stamp {
+    padding: 6px 9px;
+    font-size: 9px;
+  }
+
+  .navbar nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .navbar nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navbar nav a {
+    flex-shrink: 0;
+    font-size: 10px;
+    padding: 8px 0;
+  }
+
+  /* HERO */
+
+  .hero {
+    min-height: auto;
+    padding: 45px 18px;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero h1 {
+    font-size: 47px;
+    letter-spacing: -2px;
+  }
+
+  .hero-description {
+    margin: 17px 0;
+    font-size: 13px;
+  }
+
+  .hero-image {
+    height: 250px;
+  }
+
+  .hero-circle {
+    width: 68px;
+    height: 68px;
+    font-size: 10px;
+  }
+
+  /* SECTION */
+
+  .home-section,
+  .page-main {
+    padding: 42px 18px;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .section-heading h2 {
+    font-size: 27px;
+  }
+
+  /* PAGE HEADING */
+
+  .page-heading {
+    padding: 25px 0 30px;
+    margin-bottom: 25px;
+  }
+
+  .page-heading h1 {
+    font-size: clamp(46px, 12vw, 65px);
+    letter-spacing: -2px;
+  }
+
+  .page-heading > p:last-child {
+    font-size: 12px;
+  }
+
+  /* BURGER GRID — TWO COLUMNS */
+
+  .burger-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .burger-card {
+    border-radius: 7px;
+  }
+
+  .burger-card img {
+    height: auto;
+    aspect-ratio: 1 / .85;
+    object-fit: cover;
+  }
+
+  .card-content {
+    padding: 12px;
+  }
+
+  .card-tag {
+    font-size: 8px;
+    line-height: 1.5;
+    letter-spacing: .4px;
+    margin-bottom: 6px;
+  }
+
+  .card-content h3 {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .card-place {
+    font-size: 10px;
+  }
+
+  .card-description {
+    font-size: 10px;
+    line-height: 1.6;
+    margin: 9px 0 12px;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .card-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    padding-top: 10px;
+  }
+
+  .card-price {
+    font-size: 11px;
+  }
+
+  .card-actions {
+    width: 100%;
+    gap: 5px;
+  }
+
+  .small-action {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+
+  /* SEARCH */
+
+  .menu-tools {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .menu-tools input {
+    max-width: 100%;
+    font-size: 12px;
+  }
+
+  /* FORM */
+
+  .submit-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .submit-intro h1 {
+    font-size: 45px;
+    letter-spacing: -2px;
+  }
+
+  .submit-intro img {
+    height: 220px;
+  }
+
+  .burger-form {
+    padding: 22px 17px;
+  }
+
+  .burger-form input,
+  .burger-form textarea {
+    font-size: 16px;
+  }
+
+  /* BANNER */
+
+  .join-banner {
+    margin: 0 18px 45px;
+    padding: 25px 20px;
+
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .join-banner h2 {
+    font-size: 26px;
+  }
+
+  .join-banner .button {
+    width: 100%;
+  }
+
+  /* FOOTER */
+
+  footer {
+    padding: 30px 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+}
+
+
+/* =========================================
+   19. SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .navbar {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .navbar nav {
+    gap: 8px;
+  }
+
+  .navbar nav a {
+    font-size: 9px;
+  }
+
+  .home-section,
+  .page-main {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .burger-grid {
+    gap: 10px;
+  }
+
+  .card-content {
+    padding: 10px;
+  }
+
+  .card-content h3 {
+    font-size: 12px;
+  }
+
+  .card-description {
+    font-size: 9px;
+  }
+
+  .card-tag {
+    font-size: 7px;
+  }
+
+  .small-action {
+    padding: 6px 7px;
+    font-size: 8px;
+  }
+}
+
+
+/* =========================================
+   20. ACCESSIBILITY
+========================================= */
+
+button,
+a,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+@media (hover: none) {
+  .burger-card:hover,
+  .button:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .burger-card:hover img {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* PAGE HEADING: LEFT TITLE + RIGHT VISUAL */
+
+.page-heading {
+  position: relative;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  padding: 35px 45% 35px 0;
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+.page-heading h1 {
+  max-width: 650px;
+}
+
+.page-heading::after {
+  content: "GOOD BURGERS\\A GOOD TIMES.";
+  white-space: pre;
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-5deg);
+  width: 330px;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sand);
+  border: 2px solid var(--red);
+  color: var(--red);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
+  letter-spacing: -1px;
+  box-shadow: 10px 10px 0 rgba(184, 50, 39, .10);
+}
+
+/* Favorites dan Menu tetap punya ruang visual */
+@media (max-width: 850px) {
+  .page-heading {
+    min-height: 280px;
+    padding-right: 35%;
+  }
+
+  .page-heading::after {
+    width: 200px;
+    height: 160px;
+    right: 2%;
+    font-size: 20px;
+  }
+}
+
+/* Tampilan HP */
+@media (max-width: 550px) {
+  .page-heading {
+    min-height: auto;
+    padding: 20px 0 25px;
+    text-align: center;
+  }
+
+  .page-heading::after {
+    display: none;
+  }
+}
